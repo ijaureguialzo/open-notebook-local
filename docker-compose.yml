@@ -36,7 +36,17 @@ services:
       - notebook_data:/app/data
     depends_on:
       - surrealdb
+      - speaches
+
+  speaches:
+    image: ghcr.io/speaches-ai/speaches:latest-cpu
+    container_name: speaches
+    ports:
+      - "8969:8000"
+    volumes:
+      - hf-hub-cache:/home/ubuntu/.cache/huggingface/hub
 
 volumes:
   surreal_data:
   notebook_data:
+  hf-hub-cache:
