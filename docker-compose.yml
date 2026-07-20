@@ -29,6 +29,9 @@ services:
 
       # Ollama (required when running Ollama via Docker, as in this compose file)
       - OLLAMA_BASE_URL=http://ollama:11434
+
+      - OPEN_NOTEBOOK_ENABLE_CRAWL4AI=true
+      - OPEN_NOTEBOOK_ENABLE_DOCLING=true
     volumes:
       - notebook_data:/app/data
     depends_on:
